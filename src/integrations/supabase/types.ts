@@ -19,10 +19,12 @@ export type Database = {
           banner_type: string
           banner_url: string | null
           bio_paragraphs: string[] | null
+          birth_date: string | null
           display_name: string
           email: string | null
           facebook_url: string | null
           github_url: string | null
+          graduation_year: string | null
           id: string
           instagram_url: string | null
           note_color: string | null
@@ -35,6 +37,9 @@ export type Database = {
           profile_image_url: string | null
           profile_music_title: string | null
           profile_music_url: string | null
+          school_level: string | null
+          school_name: string | null
+          school_program: string | null
           skills: Json | null
           tagline: string | null
           updated_at: string
@@ -46,10 +51,12 @@ export type Database = {
           banner_type?: string
           banner_url?: string | null
           bio_paragraphs?: string[] | null
+          birth_date?: string | null
           display_name?: string
           email?: string | null
           facebook_url?: string | null
           github_url?: string | null
+          graduation_year?: string | null
           id?: string
           instagram_url?: string | null
           note_color?: string | null
@@ -62,6 +69,9 @@ export type Database = {
           profile_image_url?: string | null
           profile_music_title?: string | null
           profile_music_url?: string | null
+          school_level?: string | null
+          school_name?: string | null
+          school_program?: string | null
           skills?: Json | null
           tagline?: string | null
           updated_at?: string
@@ -72,10 +82,12 @@ export type Database = {
           banner_type?: string
           banner_url?: string | null
           bio_paragraphs?: string[] | null
+          birth_date?: string | null
           display_name?: string
           email?: string | null
           facebook_url?: string | null
           github_url?: string | null
+          graduation_year?: string | null
           id?: string
           instagram_url?: string | null
           note_color?: string | null
@@ -88,6 +100,9 @@ export type Database = {
           profile_image_url?: string | null
           profile_music_title?: string | null
           profile_music_url?: string | null
+          school_level?: string | null
+          school_name?: string | null
+          school_program?: string | null
           skills?: Json | null
           tagline?: string | null
           updated_at?: string

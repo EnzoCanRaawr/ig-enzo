@@ -7,6 +7,7 @@ import ProfileHeader from "@/components/profile/ProfileHeader";
 import PostGrid from "@/components/profile/PostGrid";
 import PostLightbox from "@/components/profile/PostLightbox";
 import StoryAvatar from "@/components/profile/StoryAvatar";
+import StudentSnapshot from "@/components/profile/StudentSnapshot";
 import { Post, isVideoPost } from "@/components/profile/postTypes";
 import Works from "@/components/Works";
 import Admin from "@/components/Admin";
@@ -33,6 +34,11 @@ type ProfileData = {
   note_image_url?: string | null;
   note_music_url?: string | null;
   note_music_title?: string | null;
+  birth_date?: string | null;
+  school_name?: string | null;
+  school_level?: string | null;
+  school_program?: string | null;
+  graduation_year?: string | null;
 };
 
 const tabs = [
@@ -150,9 +156,13 @@ const Index = () => {
           bannerType={profile?.banner_type}
         />
 
-
-
-
+        <StudentSnapshot
+          birthDate={profile?.birth_date || "2009-09-29"}
+          schoolName={profile?.school_name}
+          schoolLevel={profile?.school_level}
+          schoolProgram={profile?.school_program}
+          graduationYear={profile?.graduation_year}
+        />
         {/* Tabs */}
         <nav className="border-t border-white/10 flex items-center justify-center gap-8 sm:gap-14 md:sticky md:top-0 md:z-20 md:bg-black/90 md:backdrop-blur">
           {tabs.map((t) => (

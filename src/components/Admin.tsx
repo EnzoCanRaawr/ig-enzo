@@ -51,6 +51,11 @@ type AboutContent = {
   profile_music_title?: string | null;
   note_text?: string | null;
   note_created_at?: string | null;
+  birth_date?: string | null;
+  school_name?: string | null;
+  school_level?: string | null;
+  school_program?: string | null;
+  graduation_year?: string | null;
 };
 
 type Comment = {
@@ -813,6 +818,11 @@ const AboutTab = ({ data, onSave, uploadImage }: {
   const [musicUrlVal, setMusicUrlVal] = useState("");
   const [musicTitleVal, setMusicTitleVal] = useState("");
   const [noteVal, setNoteVal] = useState("");
+  const [birthDateVal, setBirthDateVal] = useState("2009-09-29");
+  const [schoolNameVal, setSchoolNameVal] = useState("");
+  const [schoolLevelVal, setSchoolLevelVal] = useState("");
+  const [schoolProgramVal, setSchoolProgramVal] = useState("");
+  const [graduationYearVal, setGraduationYearVal] = useState("");
   const [noteStyleVal, setNoteStyleVal] = useState("plain");
   const [noteColorVal, setNoteColorVal] = useState("#ffffff");
   const [noteImageUrlVal, setNoteImageUrlVal] = useState("");
@@ -835,6 +845,11 @@ const AboutTab = ({ data, onSave, uploadImage }: {
       setGithubVal(data.github_url || "");
       setInstagramVal(data.instagram_url || "");
       setFacebookVal(data.facebook_url || "");
+      setBirthDateVal(data.birth_date || "2009-09-29");
+      setSchoolNameVal(data.school_name || "");
+      setSchoolLevelVal(data.school_level || "");
+      setSchoolProgramVal(data.school_program || "");
+      setGraduationYearVal(data.graduation_year || "");
       setSkills(data.skills || []);
       setProfileUrl(data.profile_image_url || "");
       setBannerUrl(data.banner_url || "");
@@ -877,6 +892,11 @@ const AboutTab = ({ data, onSave, uploadImage }: {
       note_image_url: noteImageUrlVal || null,
       note_music_url: noteMusicUrlVal || null,
       note_music_title: noteMusicTitleVal || null,
+      birth_date: birthDateVal || null,
+      school_name: schoolNameVal.trim() || null,
+      school_level: schoolLevelVal.trim() || null,
+      school_program: schoolProgramVal.trim() || null,
+      graduation_year: graduationYearVal.trim() || null,
     } as any);
   };
 
@@ -968,6 +988,41 @@ const AboutTab = ({ data, onSave, uploadImage }: {
             className="w-full bg-transparent border border-white/20 px-4 py-3 text-sm text-white focus:border-white/50 outline-none" />
         </div>
       </div>
+
+      <section className="space-y-4 rounded-2xl border border-white/10 bg-white/[0.02] p-5">
+        <div>
+          <p className="text-[10px] uppercase tracking-[0.24em] text-sky-300/70">Student profile</p>
+          <h3 className="mt-1 text-base font-semibold text-white">School and education</h3>
+          <p className="mt-1 text-xs text-white/40">These details appear on the public profile.</p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className="text-xs text-white/50">
+            Birth date
+            <input type="date" value={birthDateVal} onChange={(e) => setBirthDateVal(e.target.value)}
+              className="mt-2 w-full bg-transparent border border-white/20 px-4 py-3 text-sm text-white focus:border-white/50 outline-none" />
+          </label>
+          <label className="text-xs text-white/50">
+            School or college
+            <input type="text" value={schoolNameVal} onChange={(e) => setSchoolNameVal(e.target.value)} placeholder="School name"
+              className="mt-2 w-full bg-transparent border border-white/20 px-4 py-3 text-sm text-white placeholder:text-white/25 focus:border-white/50 outline-none" />
+          </label>
+          <label className="text-xs text-white/50">
+            Grade or year level
+            <input type="text" value={schoolLevelVal} onChange={(e) => setSchoolLevelVal(e.target.value)} placeholder="Your current year level"
+              className="mt-2 w-full bg-transparent border border-white/20 px-4 py-3 text-sm text-white placeholder:text-white/25 focus:border-white/50 outline-none" />
+          </label>
+          <label className="text-xs text-white/50">
+            Program or strand
+            <input type="text" value={schoolProgramVal} onChange={(e) => setSchoolProgramVal(e.target.value)} placeholder="Course, strand, or program"
+              className="mt-2 w-full bg-transparent border border-white/20 px-4 py-3 text-sm text-white placeholder:text-white/25 focus:border-white/50 outline-none" />
+          </label>
+          <label className="text-xs text-white/50 sm:col-span-2">
+            Graduation year
+            <input type="text" inputMode="numeric" value={graduationYearVal} onChange={(e) => setGraduationYearVal(e.target.value)} placeholder="Optional"
+              className="mt-2 w-full bg-transparent border border-white/20 px-4 py-3 text-sm text-white placeholder:text-white/25 focus:border-white/50 outline-none" />
+          </label>
+        </div>
+      </section>
 
       <div>
         <label className="text-xs text-white/40 uppercase tracking-[0.2em] block mb-2">Website Link</label>
