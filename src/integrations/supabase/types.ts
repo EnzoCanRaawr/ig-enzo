@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.1"
   }
   public: {
     Tables: {
@@ -41,6 +41,7 @@ export type Database = {
           username: string
           website_url: string | null
         }
+        ComputedFields: never
         Insert: {
           banner_type?: string
           banner_url?: string | null
@@ -105,6 +106,7 @@ export type Database = {
           id: string
           photo_id: string
         }
+        ComputedFields: never
         Insert: {
           admin_reply?: string | null
           admin_reply_at?: string | null
@@ -141,6 +143,7 @@ export type Database = {
           reaction_type: string
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -172,6 +175,7 @@ export type Database = {
           id: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           hero_bg_type?: string
           hero_bg_url?: string | null
@@ -195,6 +199,7 @@ export type Database = {
           media_type: string
           media_url: string
         }
+        ComputedFields: never
         Insert: {
           caption?: string | null
           created_at?: string
@@ -221,6 +226,7 @@ export type Database = {
           session_id: string
           story_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -251,6 +257,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -281,6 +288,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           comments_enabled?: boolean
           created_at?: string
@@ -330,6 +338,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
