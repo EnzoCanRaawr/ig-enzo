@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { BookOpen, CalendarDays, GraduationCap, School, Sparkles } from "lucide-react";
+import { calculateAge, formatBirthDate } from "@/lib/student";
 
 type StudentSnapshotProps = {
   birthDate: string;
@@ -7,31 +8,6 @@ type StudentSnapshotProps = {
   schoolLevel?: string | null;
   schoolProgram?: string | null;
   graduationYear?: string | null;
-};
-
-const dateParts = (value: string) => {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
-  if (!match) return null;
-  const [, year, month, day] = match;
-  return { year: Number(year), month: Number(month), day: Number(day) };
-};
-
-export const calculateAge = (birthDate: string, today: Date) => {
-  const parts = dateParts(birthDate);
-  if (!parts) return null;
-
-  let age = today.getFullYear() - parts.year;
-  if (today.getMonth() + 1 < parts.month || (today.getMonth() + 1 === parts.month && today.getDate() < parts.day)) {
-    age -= 1;
-  }
-  return age >= 0 ? age : null;
-};
-
-const formatBirthDate = (birthDate: string) => {
-  const parts = dateParts(birthDate);
-  if (!parts) return "Date not set";
-  return new Intl.DateTimeFormat("en", { day: "numeric", month: "long", year: "numeric" })
-    .format(new Date(parts.year, parts.month - 1, parts.day));
 };
 
 const StudentSnapshot = ({
